@@ -7,6 +7,43 @@ var candidatePass = null;
 var current = null;          // live { resolvedCity, state, seo, sections:[{heading,level,body}] }
 var currentCity = '';
 
+// Redcliffe serviceable cities (from redcliffelabs.com sitemap /<city>/package). Edit here to add/remove.
+var CITIES = [
+  'Agartala', 'Agra', 'Ahmedabad', 'Ajmer', 'Aligarh', 'Ambala',
+  'Amravati', 'Amritsar', 'Amroha', 'Asansol', 'Ashta', 'Aurangabad',
+  'Azamgarh', 'Bahadurgarh', 'Bandikui', 'Bangalore', 'Bareilly', 'Bathinda',
+  'Bhagalpur', 'Bhilai', 'Bhiwadi', 'Bhopal', 'Bhubaneswar', 'Bijnor',
+  'Bikaner', 'Bilaspur', 'Bulandshehar', 'Chandigarh', 'Chennai', 'Cuttack',
+  'Darbhanga', 'Dehradun', 'Delhi', 'Deoghar', 'Dhampur', 'Dhanbad',
+  'Dharamshala', 'Dharwad', 'Dibrugarh', 'Durgapur', 'Faridabad', 'Gandhinagar',
+  'Gaya', 'Ghaziabad', 'Gopalgunj', 'Gorakhpur', 'Guntur', 'Gurugram',
+  'Guwahati', 'Gwalior', 'Hajipur', 'Haldwani', 'Hapur', 'Haridwar',
+  'Hisar', 'Hoshiarpur', 'Howrah', 'Hugli', 'Hyderabad', 'Indore',
+  'Jabalpur', 'Jagadhari', 'Jaipur', 'Jalandhar', 'Jammu', 'Jamshedpur',
+  'Jhansi', 'Jodhpur', 'Kalyan', 'Kanpur', 'Karnal', 'Kharar',
+  'Kolkata', 'Kota', 'Latur', 'Lucknow', 'Ludhiana', 'Madhepura',
+  'Madurai', 'Magadh', 'Mandi', 'Manesar', 'Mathura', 'Meerut',
+  'Midnapore', 'Mohali', 'Moradabad', 'Motihari', 'Mumbai', 'Muzaffarnagar',
+  'Muzaffarpur', 'Mysore', 'Nagpur', 'Nashik', 'Noida', 'Pali',
+  'Panchkula', 'Panipat', 'Panvel', 'Patiala', 'Patna', 'Prayagraj',
+  'Pune', 'Purnia', 'Raipur', 'Rajkot', 'Ranchi', 'Ratlam',
+  'Rewa', 'Rewari', 'Rohtak', 'Roorkee', 'Saharanpur', 'Salem',
+  'Samastipur', 'Sambhal', 'Secunderabad', 'Shajahanpur', 'Shimla', 'Sikar',
+  'Silchar', 'Siliguri', 'Sirsa', 'Sitamarhi', 'Sohna', 'Solan',
+  'Solapur', 'Sonipat', 'Srinagar', 'Surat', 'Thane', 'Udaipur',
+  'Ujjain', 'Vadodara', 'Varanasi', 'Vijayawada', 'Visakhapatnam', 'Waidhan',
+  'Zirakpur'
+];
+
+function populateCities() {
+  var sel = $('city');
+  CITIES.forEach(function (c) {
+    var o = document.createElement('option');
+    o.value = c; o.textContent = c;
+    sel.appendChild(o);
+  });
+}
+
 function api(action, extra) {
   var pass = (candidatePass != null ? candidatePass : localStorage.getItem('ccs_pass')) || '';
   var body = Object.assign({ action: action, pass: pass }, extra || {});
@@ -160,6 +197,7 @@ function saveAll() {
 }
 
 function init() {
+  populateCities();
   $('unlock').addEventListener('click', unlock);
   $('generate').addEventListener('click', generate);
   $('saveall').addEventListener('click', saveAll);
