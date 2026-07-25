@@ -52,6 +52,21 @@ function stripMarkers(text) {
   return String(text == null ? '' : text).replace(/⟦\s*VERIFY:\s*/gi, '').replace(/⟧/g, '');
 }
 
+// Clip a string to <= n chars, preferring a word boundary; trims trailing punctuation.
+function _clip(s, n) {
+  s = String(s == null ? '' : s).trim();
+  if (s.length <= n) return s;
+  var cut = s.slice(0, n);
+  var sp = cut.lastIndexOf(' ');
+  if (sp > n * 0.6) cut = cut.slice(0, sp);
+  return cut.replace(/[\s,;:.–—-]+$/, '');
+}
+
+// Normalize an arbitrary string into a kebab-case slug (a-z, 0-9, hyphens).
+function _slugify(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
 function splitSections(obj) {
   if (!obj || typeof obj !== 'object') return null;
   if (!Array.isArray(obj.sections)) return null;
@@ -67,9 +82,11 @@ function splitSections(obj) {
     resolvedCity: String(obj.resolvedCity || ''),
     state: String(obj.state || ''),
     seo: {
-      title: String(seo.title || ''),
-      description: String(seo.description || ''),
-      slug: String(seo.slug || '')
+      // Clamp to SEO limits + sanitize slug so a slightly-long/model-formatted
+      // value never fails the whole generation (these are editable fields anyway).
+      title: _clip(seo.title, 60),
+      description: _clip(seo.description, 155),
+      slug: _slugify(seo.slug)
     },
     sections: sections
   };
